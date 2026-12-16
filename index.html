@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Spin &amp; Reward Hub | Special Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #006a4e;
+      --primary-dark: #003d2c;
+      --accent: #f42a41;
+      --accent-dark: #c4182c;
+      --gold: #ffcc00;
+      --bg-card: #ffffff;
+      --text-main: #1b2420;
+      --text-muted: #55625c;
+      --border-soft: #e2e8e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', 'Hind Siliguri', 'Noto Nastaliq Urdu', sans-serif;
+      background: radial-gradient(circle at top, #00875a 0%, #004d38 55%, #00291e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 12px 50px;
+      overflow-x: hidden;
+    }
+
+    .page-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      transition: filter 0.3s ease;
+    }
+
+    .page-shell.blurred {
+      filter: blur(7px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* টপ বার: লোকেশন ব্যাজ + ল্যাঙ্গুয়েজ সুইচার */
+    .top-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      color: #ffffff;
+      font-size: 12.5px;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: var(--gold);
+      color: #111111;
+      border-color: var(--gold);
+    }
+
+    /* ব্লগ পোস্ট / অফার সিলেক্টর */
+    .post-switcher-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .post-tab {
+      flex: 1;
+      min-width: 140px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: 0.2s;
+    }
+
+    .post-tab.active {
+      border-color: var(--gold);
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255, 204, 0, 0.35);
+    }
+
+    /* মূল কার্ড */
+    .main-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-banner {
+      background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-banner h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 13.5px;
+      color: #e2f5ec;
+      line-height: 1.45;
+    }
+
+    .card-content {
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    /* স্পিন হুইল */
+    .wheel-stage {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      margin: 6px auto 18px;
+    }
+
+    .wheel-arrow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid var(--gold);
+      z-index: 20;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+    }
+
+    .wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid var(--accent);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 4.2s cubic-bezier(0.15, 0.65, 0.1, 1);
+      display: block;
+    }
+
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary);
+      border: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.15;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      z-index: 15;
+    }
+
+    .spin-cta {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(45deg, var(--primary), #00a878);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 106, 78, 0.38);
+      transition: transform 0.15s ease;
+    }
+
+    .spin-cta:active {
+      transform: scale(0.98);
+    }
+
+    .spin-cta:disabled {
+      background: #8c9993;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .lock-timer-text {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    /* পপ-আপ মোডাল */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-dialog-box {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      border-radius: 20px;
+      padding: 18px 16px 20px;
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: left;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      animation: modalPop 0.32s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .close-x-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 34px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(244, 42, 65, 0.45);
+      z-index: 10;
+    }
+
+    .modal-dialog-box h2 {
+      clear: both;
+      text-align: center;
+      color: var(--primary);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .won-banner {
+      background: var(--accent);
+      color: #ffffff;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rule-alert {
+      background: #fff8db;
+      border: 1.5px dashed #d49b00;
+      color: #5c4300;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #c6d0cb;
+      border-radius: 9px;
+      font-size: 13.5px;
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ref-link-row input {
+      flex: 1;
+      background: #f0f4f2;
+      font-size: 12px;
+      color: #2b3530;
+    }
+
+    .copy-action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 0 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ref-meter-track {
+      width: 100%;
+      height: 16px;
+      background: #e6ece9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .ref-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #00b884);
+      transition: width 0.35s ease;
+    }
+
+    .ref-status-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 11px;
+    }
+
+    .ref-status-label.done {
+      color: var(--primary);
+    }
+
+    .share-trigger-btn {
+      width: 100%;
+      padding: 12.5px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(45deg, #25d366, #128c7e);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(18, 140, 126, 0.35);
+    }
+
+    .final-claim-btn {
+      display: none;
+      width: 100%;
+      margin-top: 9px;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(45deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(244, 42, 65, 0.42);
+    }
+
+    .timer-status-card {
+      display: none;
+      margin-top: 12px;
+      background: #e8f5e9;
+      border: 2px solid #2e7d32;
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .timer-status-card strong {
+      display: block;
+      color: #1b5e20;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .timer-status-card span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #263238;
+    }
+
+    /* কমেন্ট সেকশন */
+    .comments-block {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .comments-block h3 {
+      font-size: 15.5px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .comment-field,
+    .comment-area {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.2px solid #c9d2cd;
+      border-radius: 9px;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    .comment-post-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .comments-feed {
+      margin-top: 14px;
+    }
+
+    .comment-card {
+      background: #f7faf8;
+      border-left: 3.5px solid var(--accent);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .comment-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: #111815;
+      margin-bottom: 2px;
+    }
+
+    .comment-card span {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div id="pageShell" class="page-shell">
+    <!-- লোকেশন ও ভাষা বার -->
+    <div class="top-utility-bar">
+      <div class="region-pill">
+        <span id="regionFlag">🌍</span>
+        <span id="regionLabel">Detecting Region...</span>
+      </div>
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+        <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
+      </div>
+    </div>
+
+    <!-- ব্লগ পোস্ট / ক্যাম্পেইন সুইচার -->
+    <div class="post-switcher-bar">
+      <button type="button" class="post-tab active" data-post="16dec" onclick="switchPost('16dec')">
+        Post #1: 16 Dec Spin
+      </button>
+      <button type="button" class="post-tab" data-post="winter" onclick="switchPost('winter')">
+        Post #2: Winter Mega
+      </button>
+      <button type="button" class="post-tab" data-post="vip" onclick="switchPost('vip')">
+        Post #3: VIP Bonus
+      </button>
+    </div>
+
+    <!-- মূল ওয়েবসাইট কার্ড -->
+    <article class="main-card">
+      <header class="hero-banner">
+        <div id="heroTag" class="hero-tag">SPECIAL EDITION REWARD</div>
+        <h1 id="heroTitle">16 December Special Free GB Spin!</h1>
+        <p id="heroSubtitle">Spin the wheel, complete 10 referrals, and unlock your free reward.</p>
+      </header>
+
+      <section class="card-content">
+        <div class="wheel-stage">
+          <div class="wheel-arrow"></div>
+          <canvas id="wheelCanvas" class="wheel-canvas" width="300" height="300"></canvas>
+          <div id="wheelHubText" class="wheel-hub">FREE<br />SPIN</div>
+        </div>
+
+        <button type="button" id="spinBtn" class="spin-cta" onclick="startWheelSpin()">SPIN NOW</button>
+        <div id="lockTimerText" class="lock-timer-text"></div>
+
+        <!-- কমেন্ট সেকশন -->
+        <section class="comments-block">
+          <h3 id="commentsHeading">Verified Winner Comments (6)</h3>
+          <input type="text" id="cName" class="comment-field" placeholder="Your name..." />
+          <textarea id="cMsg" class="comment-area" rows="2" placeholder="Write your comment..."></textarea>
+          <button type="button" id="cPostBtn" class="comment-post-btn" onclick="addNewComment()">Post Comment</button>
+
+          <div id="commentsFeed" class="comments-feed">
+            <div class="comment-card">
+              <strong>Rakibul Islam</strong>
+              <span>I got it! Spun the wheel, completed referrals, and unlocked my reward fast.</span>
+            </div>
+            <div class="comment-card">
+              <strong>Sadia Afrin</strong>
+              <span>I got it! Best special offer ever. Thanks a lot!</span>
+            </div>
+            <div class="comment-card">
+              <strong>Tanvir Ahmed</strong>
+              <span>I got it on my first spin! Everyone should try once.</span>
+            </div>
+            <div class="comment-card">
+              <strong>Nusrat Jahan</strong>
+              <span>I got it! Sending warm wishes on this special day.</span>
+            </div>
+            <div class="comment-card">
+              <strong>Mehedi Hasan</strong>
+              <span>I got it! Bonus unlocked right after completing the shares.</span>
+            </div>
+            <div class="comment-card">
+              <strong>Fariha Tasnim</strong>
+              <span>I got it! Such a smooth and exciting reward page.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </article>
+  </div>
+
+  <!-- পপ-আপ মোডাল -->
+  <div id="rewardModal" class="modal-overlay">
+    <div class="modal-dialog-box">
+      <button type="button" class="close-x-btn" onclick="closeModal()">✕</button>
+      <h2 id="modalCongratsTitle">Congratulations!</h2>
+      <div id="modalPrizeBanner" class="won-banner">You Won 10 GB Free Internet!</div>
+
+      <div id="modalRuleText" class="rule-alert">
+        Enter your number/details and complete all 10 referrals to unlock your reward. No reward is granted without 10 referrals.
+      </div>
+
+      <div class="field-group">
+        <label id="labelPhone" for="phoneInput">Mobile Number / Account:</label>
+        <input type="text" id="phoneInput" placeholder="01XXXXXXXXX / ID" />
+      </div>
+
+      <div class="field-group">
+        <label id="labelOperator" for="operatorSelect">Operator / Others:</label>
+        <select id="operatorSelect" onchange="handleOperatorChange()">
+          <option value="">-- Select Option or Others --</option>
+          <option value="Grameenphone">Grameenphone</option>
+          <option value="Robi">Robi</option>
+          <option value="Banglalink">Banglalink</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <div id="othersExtraField" class="field-group" style="display:none;">
+        <input type="text" id="othersExtraInput" placeholder="Enter Others details..." />
+      </div>
+
+      <div class="field-group">
+        <label id="labelRefLink" for="autoShareInput">Your Auto Referral Link:</label>
+        <div class="ref-link-row">
+          <input type="text" id="autoShareInput" readonly />
+          <button type="button" id="copyBtn" class="copy-action-btn" onclick="copyShareLink()">Copy</button>
+        </div>
+      </div>
+
+      <div class="ref-meter-track">
+        <div id="refMeterFill" class="ref-meter-fill"></div>
+      </div>
+      <div id="refStatusLabel" class="ref-status-label">Referrals: 0 / 10 (0%)</div>
+
+      <button type="button" id="shareBtn" class="share-trigger-btn" onclick="triggerShareAndAd()">
+        Share Now (0 / 10)
+      </button>
+
+      <button type="button" id="finalClaimBtn" class="final-claim-btn" onclick="triggerFinalClaim()">
+        Claim Reward Now
+      </button>
+
+      <div id="timerBox" class="timer-status-card">
+        <strong id="timerTitle">Activation Timer Active</strong>
+        <span id="timerClock">Remaining: 01:00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. আপনার ডিরেক্ট অ্যাড লিংক এখানে বসান
+    const DIRECT_AD_URL = "YOUR_DIRECT_AD_LINK_HERE";
+
+    // 2. বাধ্যতামূলক রেফার সংখ্যা (১০টি)
+    const REQUIRED_REFERRALS = 10;
+
+    // 3. স্পিন লক সময় (মিনিটে)
+    const SPIN_LOCK_MINUTES = 5;
+    const SPIN_LOCK_MS = SPIN_LOCK_MINUTES * 60 * 1000;
+
+    // 4. রেফার পূরণের পর টাইমার (সেকেন্ডে - ১ ঘণ্টা = 3600)
+    const ACTIVATION_SECONDS = 3600;
+
+    // বিভিন্ন পোস্ট/ক্যাম্পেইনের কনফিগারেশন
+    const POSTS = {
+      "16dec": {
+        tag: { en: "16 DECEMBER SPECIAL", bn: "১৬ই ডিসেম্বর স্পেশাল", hi: "16 दिसंबर स्पेशल", ur: "16 دسمبر اسپیشل" },
+        title: {
+          en: "16 December Special Free GB Spin!",
+          bn: "১৬ই ডিসেম্বর বিজয় দিবস ফ্রি জিবি স্পিন!",
+          hi: "16 दिसंबर विशेष फ्री जीबी स्पिन!",
+          ur: "16 دسمبر خصوصی مفت جی بی اسپن!"
+        },
+        subtitle: {
+          en: "Spin the wheel, complete 10 referrals, and claim your bonus.",
+          bn: "চাকা ঘুরিয়ে ১০টি রেফার পূরণ করে আপনার বোনাস নিন।",
+          hi: "पहिया घुमाएं, 10 रेफरल पूरे करें और अपना बोनस पाएं।",
+          ur: "وہیل گھمائیں، 10 ریفرلز مکمل کریں اور اپنا انعام حاصل کریں۔"
+        },
+        hub: "16 DEC\nSPIN",
+        slices: ["2 GB", "5 GB", "10 GB", "15 GB", "20 GB", "50 GB"]
+      },
+      "winter": {
+        tag: { en: "WINTER MEGA OFFER", bn: "উইন্টার মেগা অফার", hi: "विंटर मेगा ऑफर", ur: "ونٹر میگا آفر" },
+        title: {
+          en: "Winter Mega Data & Reward Spin!",
+          bn: "উইন্টার মেগা ডাটা ও রিওয়ার্ড স্পিন!",
+          hi: "विंटर मेगा डेटा और रिवॉर्ड स्पिन!",
+          ur: "ونٹر میگا ڈیٹا اور انعام اسپن!"
+        },
+        subtitle: {
+          en: "Win special seasonal data packs after 10 referrals.",
+          bn: "১০টি রেফার সম্পন্ন করে বিশেষ সিজনাল ডাটা প্যাক জিতুন।",
+          hi: "10 रेफरल के बाद विशेष डेटा पैक जीतें।",
+          ur: "10 ریفرلز کے بعد خصوصی ڈیٹا پیک جیتیں۔"
+        },
+        hub: "WINTER\nGIFT",
+        slices: ["3 GB", "8 GB", "12 GB", "25 GB", "30 GB", "60 GB"]
+      },
+      "vip": {
+        tag: { en: "VIP FAST PASS", bn: "ভিআইপি ফাস্ট পাস", hi: "वीआईपी फास्ट पास", ur: "وی آئی پی فاسٹ پاس" },
+        title: {
+          en: "VIP Exclusive Bonus Wheel!",
+          bn: "ভিআইপি এক্সক্লুসিভ বোনাস হুইল!",
+          hi: "वीआईपी एक्सक्लूसिव बोनस व्हील!",
+          ur: "وی آئی پی خصوصی بونس وہیل!"
+        },
+        subtitle: {
+          en: "Exclusive spin rewards unlocked upon 10 referrals.",
+          bn: "১০টি রেফার পূরণ হলেই এক্সক্লুসিভ রিওয়ার্ড আনলক হবে।",
+          hi: "10 रेफरल पूरे होने पर एक्सक्लूसिव रिवॉर्ड अनलॉक होगा।",
+          ur: "10 ریفرلز مکمل ہونے پر خصوصی انعام انلاک ہوگا۔"
+        },
+        hub: "VIP\nBONUS",
+        slices: ["5 GB", "10 GB", "20 GB", "30 GB", "40 GB", "100 GB"]
+      }
+    };
+
+    // ভাষা অনুবাদ ডিকশনারি
+    const I18N = {
+      en: {
+        spinBtn: "SPIN NOW",
+        commentsHeading: "Verified Winner Comments (6)",
+        namePh: "Your name...",
+        msgPh: "Write your comment...",
+        postBtn: "Post Comment",
+        congrats: "Congratulations!",
+        wonPrefix: "You Won ",
+        wonSuffix: " Free Reward!",
+        rule: "Enter your number/details and complete all 10 referrals to unlock your reward. No reward is granted without 10 referrals.",
+        phoneLabel: "Mobile Number / Account:",
+        opLabel: "Operator / Others:",
+        refLabel: "Your Auto Referral Link:",
+        copyBtn: "Copy",
+        claimBtn: "Claim Reward Now",
+        timerTitle: "Activation Timer Active",
+        remaining: "Remaining: "
+      },
+      bn: {
+        spinBtn: "SPIN NOW (স্পিন করুন)",
+        commentsHeading: "Verified Winner Comments (6)",
+        namePh: "Your name...",
+        msgPh: "Write your comment...",
+        postBtn: "Post Comment",
+        congrats: "Congratulations!",
+        wonPrefix: "You Won ",
+        wonSuffix: " Reward!",
+        rule: "Complete all 10 referrals to unlock your reward. Without 10 referrals, the reward cannot be claimed.",
+        phoneLabel: "Mobile Number / Account:",
+        opLabel: "Operator / Others:",
+        refLabel: "Your Auto Referral Link:",
+        copyBtn: "Copy",
+        claimBtn: "Claim Reward Now",
+        timerTitle: "Activation Timer Active",
+        remaining: "Remaining: "
+      },
+      hi: {
+        spinBtn: "SPIN NOW",
+        commentsHeading: "Verified Winner Comments (6)",
+        namePh: "Your name...",
+        msgPh: "Write your comment...",
+        postBtn: "Post Comment",
+        congrats: "Congratulations!",
+        wonPrefix: "You Won ",
+        wonSuffix: " Free Reward!",
+        rule: "Complete all 10 referrals to unlock your reward. No reward without 10 referrals.",
+        phoneLabel: "Mobile Number / Account:",
+        opLabel: "Operator / Others:",
+        refLabel: "Your Auto Referral Link:",
+        copyBtn: "Copy",
+        claimBtn: "Claim Reward Now",
+        timerTitle: "Activation Timer Active",
+        remaining: "Remaining: "
+      },
+      ur: {
+        spinBtn: "SPIN NOW",
+        commentsHeading: "Verified Winner Comments (6)",
+        namePh: "Your name...",
+        msgPh: "Write your comment...",
+        postBtn: "Post Comment",
+        congrats: "Congratulations!",
+        wonPrefix: "You Won ",
+        wonSuffix: " Free Reward!",
+        rule: "Complete all 10 referrals to unlock your reward. No reward without 10 referrals.",
+        phoneLabel: "Mobile Number / Account:",
+        opLabel: "Operator / Others:",
+        refLabel: "Your Auto Referral Link:",
+        copyBtn: "Copy",
+        claimBtn: "Claim Reward Now",
+        timerTitle: "Activation Timer Active",
+        remaining: "Remaining: "
+      }
+    };
+
+    const SLICE_COLORS = ["#006a4e", "#f42a41", "#00875a", "#d91e36", "#00523c", "#b81429"];
+    let currentLang = "en";
+    let currentPostKey = "16dec";
+    let lastWonLabel = "10 GB";
+    let currentDeg = 0;
+    let isSpinning = false;
+    let referralCount = 0;
+    let lockTimerId = null;
+    let activationTimerId = null;
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function renderWheel() {
+      const slices = POSTS[currentPostKey].slices;
+      const count = slices.length;
+      const arc = (Math.PI * 2) / count;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = canvas.width / 2;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < count; i++) {
+        const start = i * arc - Math.PI / 2;
+        const end = start + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 19px Poppins, sans-serif";
+        ctx.fillText(slices[i], r - 20, 7);
+        ctx.restore();
+      }
+    }
+
+    function applyTextContent() {
+      const post = POSTS[currentPostKey];
+      const dict = I18N[currentLang] || I18N.en;
+
+      document.getElementById("heroTag").textContent = post.tag[currentLang] || post.tag.en;
+      document.getElementById("heroTitle").textContent = post.title[currentLang] || post.title.en;
+      document.getElementById("heroSubtitle").textContent = post.subtitle[currentLang] || post.subtitle.en;
+      document.getElementById("wheelHubText").innerHTML = post.hub.replace("\n", "<br />");
+
+      document.getElementById("spinBtn").textContent = dict.spinBtn;
+      document.getElementById("commentsHeading").textContent = dict.commentsHeading;
+      document.getElementById("cName").placeholder = dict.namePh;
+      document.getElementById("cMsg").placeholder = dict.msgPh;
+      document.getElementById("cPostBtn").textContent = dict.postBtn;
+
+      document.getElementById("modalCongratsTitle").textContent = dict.congrats;
+      document.getElementById("modalPrizeBanner").textContent = dict.wonPrefix + lastWonLabel + dict.wonSuffix;
+      document.getElementById("modalRuleText").textContent = dict.rule;
+      document.getElementById("labelPhone").textContent = dict.phoneLabel;
+      document.getElementById("labelOperator").textContent = dict.opLabel;
+      document.getElementById("labelRefLink").textContent = dict.refLabel;
+      document.getElementById("copyBtn").textContent = dict.copyBtn;
+      document.getElementById("finalClaimBtn").textContent = dict.claimBtn;
+      document.getElementById("timerTitle").textContent = dict.timerTitle;
+
+      updateReferralUI();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+      applyTextContent();
+    }
+
+    function switchPost(postKey) {
+      currentPostKey = postKey;
+      document.querySelectorAll(".post-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.getAttribute("data-post") === postKey);
+      });
+      renderWheel();
+      applyTextContent();
+    }
+
+    // ভিজিটরের দেশ শনাক্ত করে অটো-ভাষা ও ব্যানার সেট করা
+    function detectCountryAndLanguage() {
+      const countryToLang = {
+        BD: { flag: "🇧🇩", name: "Bangladesh (BD)", lang: "bn" },
+        IN: { flag: "🇮🇳", name: "India (IN)", lang: "hi" },
+        PK: { flag: "🇵🇰", name: "Pakistan (PK)", lang: "ur" },
+        US: { flag: "🇺🇸", name: "United States (US)", lang: "en" }
+      };
+
+      fetch("https://ipapi.co/json/")
+        .then((res) => res.json())
+        .then((data) => {
+          const code = (data && data.country_code) ? data.country_code.toUpperCase() : "GLOBAL";
+          const info = countryToLang[code] || {
+            flag: "🌐",
+            name: (data && data.country_name) ? data.country_name + " (" + code + ")" : "Global",
+            lang: "en"
+          };
+          document.getElementById("regionFlag").textContent = info.flag;
+          document.getElementById("regionLabel").textContent = info.name;
+          setLanguage(info.lang);
+        })
+        .catch(() => {
+          document.getElementById("regionFlag").textContent = "🌐";
+          document.getElementById("regionLabel").textContent = "Global Visitor";
+          setLanguage("en");
+        });
+    }
+
+    // বর্তমান সাইট URL থেকে অটোমেটিক রেফার লিংক তৈরি
+    const baseUrl = window.location.href.split("?")[0];
+    const generatedRefUrl = baseUrl + "?ref=" + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById("autoShareInput").value = generatedRefUrl;
+
+    function updateSpinLockUI() {
+      const lockUntil = Number(localStorage.getItem("gh_spin_lock_until") || 0);
+      const now = Date.now();
+      const btn = document.getElementById("spinBtn");
+      const label = document.getElementById("lockTimerText");
+
+      if (lockUntil > now) {
+        btn.disabled = true;
+        const diff = lockUntil - now;
+        const m = Math.floor(diff / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        label.textContent = "Spin Locked: Next spin in " + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        if (!lockTimerId) {
+          lockTimerId = setInterval(updateSpinLockUI, 1000);
+        }
+      } else {
+        if (lockTimerId) {
+          clearInterval(lockTimerId);
+          lockTimerId = null;
+        }
+        localStorage.removeItem("gh_spin_lock_until");
+        btn.disabled = false;
+        label.textContent = "";
+      }
+    }
+
+    function openModal() {
+      document.getElementById("rewardModal").classList.add("show");
+      document.getElementById("pageShell").classList.add("blurred");
+    }
+
+    function closeModal() {
+      document.getElementById("rewardModal").classList.remove("show");
+      document.getElementById("pageShell").classList.remove("blurred");
+    }
+
+    function startWheelSpin() {
+      if (isSpinning) return;
+      const lockUntil = Number(localStorage.getItem("gh_spin_lock_until") || 0);
+      if (lockUntil > Date.now()) {
+        updateSpinLockUI();
+        return;
+      }
+
+      isSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+      referralCount = 0;
+      document.getElementById("finalClaimBtn").style.display = "none";
+      document.getElementById("timerBox").style.display = "none";
+      updateReferralUI();
+
+      const extraDeg = Math.floor(Math.random() * 360) + 1800;
+      currentDeg += extraDeg;
+      canvas.style.transform = "rotate(" + currentDeg + "deg)";
+
+      setTimeout(() => {
+        const slices = POSTS[currentPostKey].slices;
+        const normalized = (360 - (currentDeg % 360)) % 360;
+        const sliceAngle = 360 / slices.length;
+        const idx = Math.floor(normalized / sliceAngle);
+        lastWonLabel = slices[idx];
+
+        const dict = I18N[currentLang] || I18N.en;
+        document.getElementById("modalPrizeBanner").textContent = dict.wonPrefix + lastWonLabel + dict.wonSuffix;
+        localStorage.setItem("gh_spin_lock_until", String(Date.now() + SPIN_LOCK_MS));
+
+        isSpinning = false;
+        updateSpinLockUI();
+        openModal();
+      }, 4300);
+    }
+
+    function handleOperatorChange() {
+      const val = document.getElementById("operatorSelect").value;
+      document.getElementById("othersExtraField").style.display = (val === "Others") ? "block" : "none";
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById("autoShareInput");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value);
+      alert("Referral link copied!");
+    }
+
+    function updateReferralUI() {
+      const pct = Math.min(100, Math.round((referralCount / REQUIRED_REFERRALS) * 100));
+      document.getElementById("refMeterFill").style.width = pct + "%";
+
+      const statusEl = document.getElementById("refStatusLabel");
+      const shareBtn = document.getElementById("shareBtn");
+
+      if (referralCount < REQUIRED_REFERRALS) {
+        statusEl.className = "ref-status-label";
+        statusEl.textContent = "Referrals: " + referralCount + " / " + REQUIRED_REFERRALS + " (" + pct + "%) - 10 Required";
+        shareBtn.textContent = "Share Now (" + referralCount + " / " + REQUIRED_REFERRALS + ")";
+      } else {
+        statusEl.className = "ref-status-label done";
+        statusEl.textContent = "10 / 10 Referrals Completed! Unlocked!";
+        shareBtn.textContent = "10 / 10 Referrals Completed";
+        document.getElementById("finalClaimBtn").style.display = "block";
+      }
+    }
+
+    function triggerShareAndAd() {
+      const phoneVal = document.getElementById("phoneInput").value.trim();
+      const opVal = document.getElementById("operatorSelect").value;
+
+      if (!phoneVal) {
+        alert("Please enter your mobile number or account first.");
+        return;
+      }
+      if (!opVal) {
+        alert("Please select an operator or Others.");
+        return;
+      }
+
+      if (referralCount < REQUIRED_REFERRALS) {
+        const shareText = "Claim your free " + lastWonLabel + " spin reward here: " + generatedRefUrl;
+
+        // ডিরেক্ট অ্যাড চালু হবে
+        window.open(DIRECT_AD_URL, "_blank");
+
+        // শেয়ার উইন্ডো ওপেন হবে
+        const waLink = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
+        window.open(waLink, "_blank");
+
+        referralCount++;
+        updateReferralUI();
+
+        if (referralCount >= REQUIRED_REFERRALS) {
+          startActivationCountdown();
+        }
+      }
+    }
+
+    function triggerFinalClaim() {
+      if (referralCount < REQUIRED_REFERRALS) {
+        alert("Complete all 10 referrals first.");
+        return;
+      }
+      window.open(DIRECT_AD_URL, "_blank");
+      startActivationCountdown();
+    }
+
+    function startActivationCountdown() {
+      const box = document.getElementById("timerBox");
+      const clock = document.getElementById("timerClock");
+      const dict = I18N[currentLang] || I18N.en;
+      box.style.display = "block";
+
+      if (activationTimerId) return;
+
+      let left = ACTIVATION_SECONDS;
+      activationTimerId = setInterval(() => {
+        if (left <= 0) {
+          clearInterval(activationTimerId);
+          clock.textContent = "Status: Reward Activated!";
+          return;
+        }
+        left--;
+        const h = Math.floor(left / 3600);
+        const m = Math.floor((left % 3600) / 60);
+        const s = left % 60;
+        const hh = h < 10 ? "0" + h : h;
+        const mm = m < 10 ? "0" + m : m;
+        const ss = s < 10 ? "0" + s : s;
+        clock.textContent = dict.remaining + hh + ":" + mm + ":" + ss;
+      }, 1000);
+    }
+
+    function addNewComment() {
+      const nameEl = document.getElementById("cName");
+      const msgEl = document.getElementById("cMsg");
+      const name = nameEl.value.trim();
+      const msg = msgEl.value.trim();
+
+      if (!name || !msg) {
+        alert("Please enter your name and comment.");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.className = "comment-card";
+      card.innerHTML = "<strong>" + name + "</strong><span>" + msg + "</span>";
+
+      const feed = document.getElementById("commentsFeed");
+      feed.insertBefore(card, feed.firstChild);
+
+      nameEl.value = "";
+      msgEl.value = "";
+    }
+
+    // ইনিশিয়ালাইজেশন
+    renderWheel();
+    applyTextContent();
+    detectCountryAndLanguage();
+    updateSpinLockUI();
+  </script>
+</body>
+</html>
