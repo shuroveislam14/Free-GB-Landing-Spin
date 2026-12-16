@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Spin &amp; Reward Hub | Special Edition</title>
+  <title>Global Reward &amp; Spin Hub | Multi-Session Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #006a4e;
-      --primary-dark: #003d2c;
+      --primary-dark: #003829;
       --accent: #f42a41;
       --accent-dark: #c4182c;
       --gold: #ffcc00;
-      --bg-card: #ffffff;
-      --text-main: #1b2420;
-      --text-muted: #55625c;
-      --border-soft: #e2e8e5;
+      --card-bg: #ffffff;
+      --text-dark: #16201c;
+      --text-muted: #52605a;
     }
 
     * {
@@ -28,27 +27,29 @@
 
     body {
       font-family: 'Poppins', 'Hind Siliguri', 'Noto Nastaliq Urdu', sans-serif;
-      background: radial-gradient(circle at top, #00875a 0%, #004d38 55%, #00291e 100%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #00875a 0%, #004d38 55%, #00261c 100%);
+      color: var(--text-dark);
       min-height: 100vh;
-      padding: 16px 12px 50px;
+      padding: 14px 12px 50px;
       overflow-x: hidden;
+      transition: background 0.4s ease;
     }
 
-    .page-shell {
+    body.theme-vip {
+      background: radial-gradient(circle at top, #5b21b6 0%, #2e1065 55%, #170636 100%);
+    }
+
+    body.theme-winter {
+      background: radial-gradient(circle at top, #0284c7 0%, #075985 55%, #082f49 100%);
+    }
+
+    .app-shell {
       max-width: 520px;
       margin: 0 auto;
-      transition: filter 0.3s ease;
     }
 
-    .page-shell.blurred {
-      filter: blur(7px);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* টপ বার: লোকেশন ব্যাজ + ল্যাঙ্গুয়েজ সুইচার */
-    .top-utility-bar {
+    /* টপ বার: রিজিওন + ভাষা + সাউন্ড টগল */
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -61,123 +62,176 @@
       padding: 8px 12px;
       margin-bottom: 12px;
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
-    .region-pill {
+    .region-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       padding: 5px 10px;
       border-radius: 999px;
       font-weight: 600;
     }
 
-    .lang-switcher {
+    .controls-right {
       display: flex;
+      align-items: center;
       gap: 5px;
       flex-wrap: wrap;
     }
 
-    .lang-btn {
+    .lang-btn, .sound-btn {
       border: 1px solid rgba(255, 255, 255, 0.4);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .lang-btn.active,
-    .lang-btn:hover {
+    .lang-btn.active, .lang-btn:hover {
       background: var(--gold);
       color: #111111;
       border-color: var(--gold);
     }
 
-    /* ব্লগ পোস্ট / অফার সিলেক্টর */
-    .post-switcher-bar {
-      display: flex;
+    /* সেশন / পেজ সুইচার */
+    .session-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
       margin-bottom: 12px;
     }
 
-    .post-tab {
-      flex: 1;
-      min-width: 140px;
+    .session-tab {
       background: rgba(255, 255, 255, 0.92);
-      color: var(--text-main);
+      color: var(--text-dark);
       border: 2px solid transparent;
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 9px 6px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       transition: 0.2s;
     }
 
-    .post-tab.active {
+    .session-tab small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .session-tab.active {
       border-color: var(--gold);
       background: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(255, 204, 0, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 204, 0, 0.4);
+    }
+
+    /* হাইড করা রিওয়ার্ড পুনরায় দেখার ব্যানার */
+    .reopen-reward-bar {
+      display: none;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: #111111;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    .reopen-reward-bar.visible {
+      display: flex;
+    }
+
+    .reopen-pill {
+      background: #111111;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
     }
 
     /* মূল কার্ড */
     .main-card {
-      background: var(--bg-card);
+      background: var(--card-bg);
       border-radius: 22px;
       overflow: hidden;
       border: 3px solid var(--accent);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-banner {
+    body.theme-vip .main-card {
+      border-color: #f59e0b;
+    }
+
+    body.theme-winter .main-card {
+      border-color: #38bdf8;
+    }
+
+    .hero-header {
       background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #ffffff;
-      padding: 22px 18px;
+      padding: 20px 16px;
       text-align: center;
       border-bottom: 4px solid var(--accent);
+    }
+
+    body.theme-vip .hero-header {
+      background: linear-gradient(160deg, #6d28d9 0%, #3b0764 100%);
+      border-bottom-color: #f59e0b;
+    }
+
+    body.theme-winter .hero-header {
+      background: linear-gradient(160deg, #0369a1 0%, #0c4a6e 100%);
+      border-bottom-color: #38bdf8;
     }
 
     .hero-tag {
       display: inline-block;
       background: var(--accent);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 4px 14px;
       border-radius: 999px;
       margin-bottom: 8px;
-      letter-spacing: 0.3px;
     }
 
-    .hero-banner h1 {
-      font-size: 22px;
+    body.theme-vip .hero-tag {
+      background: #f59e0b;
+      color: #111111;
+    }
+
+    .hero-header h1 {
+      font-size: 21px;
       line-height: 1.3;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .hero-banner p {
-      font-size: 13.5px;
-      color: #e2f5ec;
-      line-height: 1.45;
+    .hero-header p {
+      font-size: 13px;
+      color: #e6f7ef;
     }
 
-    .card-content {
+    /* পেজ ভিউ ১: স্পিন ভিউ */
+    .view-section {
       padding: 20px 16px;
-      text-align: center;
     }
 
-    /* স্পিন হুইল */
     .wheel-stage {
       position: relative;
       width: 268px;
@@ -185,7 +239,7 @@
       margin: 6px auto 18px;
     }
 
-    .wheel-arrow {
+    .wheel-pointer {
       position: absolute;
       top: -14px;
       left: 50%;
@@ -223,14 +277,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       line-height: 1.15;
+      text-align: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       z-index: 15;
     }
 
-    .spin-cta {
+    .spin-btn {
       width: 100%;
       padding: 14px;
       border: none;
@@ -241,177 +296,171 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 106, 78, 0.38);
-      transition: transform 0.15s ease;
     }
 
-    .spin-cta:active {
-      transform: scale(0.98);
+    body.theme-vip .spin-btn {
+      background: linear-gradient(45deg, #6d28d9, #9333ea);
     }
 
-    .spin-cta:disabled {
+    .spin-btn:disabled {
       background: #8c9993;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    .lock-timer-text {
+    .lock-status {
       margin-top: 10px;
       min-height: 20px;
       font-size: 13px;
       font-weight: 700;
       color: var(--accent-dark);
+      text-align: center;
     }
 
-    /* পপ-আপ মোডাল */
-    .modal-overlay {
+    /* পেজ ভিউ ২: আলাদা ক্লেইম ও রেফারেল পেজ */
+    #claimPageView {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 99999;
-      justify-content: center;
-      align-items: center;
-      padding: 14px;
-      overflow-y: auto;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal-dialog-box {
-      position: relative;
-      background: #ffffff;
-      border: 3px solid var(--primary);
-      border-radius: 20px;
-      padding: 18px 16px 20px;
-      width: 100%;
-      max-width: 430px;
-      max-height: 90vh;
-      overflow-y: auto;
       text-align: left;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
-      animation: modalPop 0.32s ease;
+      animation: slideIn 0.35s ease;
     }
 
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.92) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .close-x-btn {
-      position: sticky;
-      top: 0;
-      float: right;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 34px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(244, 42, 65, 0.45);
-      z-index: 10;
-    }
-
-    .modal-dialog-box h2 {
-      clear: both;
-      text-align: center;
-      color: var(--primary);
-      font-size: 21px;
-      margin-bottom: 8px;
-    }
-
-    .won-banner {
-      background: var(--accent);
-      color: #ffffff;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
-
-    .rule-alert {
-      background: #fff8db;
-      border: 1.5px dashed #d49b00;
-      color: #5c4300;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.45;
-      padding: 10px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .field-group {
+    .claim-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
     }
 
-    .field-group label {
+    .session-pill {
+      background: #eef5f1;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .hide-page-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 32px;
+      text-align: center;
+    }
+
+    .congrats-headline {
+      text-align: center;
+      color: var(--primary);
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .won-reward-strip {
+      background: linear-gradient(45deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .deadline-banner {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #9f1239;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .slogan-preview-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+      color: #14532d;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .field-block {
+      margin-bottom: 10px;
+    }
+
+    .field-block label {
       display: block;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 4px;
-      color: var(--text-main);
     }
 
-    .field-group input,
-    .field-group select {
+    .field-block input, .field-block select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 11px;
       border: 1.5px solid #c6d0cb;
       border-radius: 9px;
       font-size: 13.5px;
     }
 
-    .ref-link-row {
+    .ref-code-row {
       display: flex;
       gap: 6px;
     }
 
-    .ref-link-row input {
+    .ref-code-row input {
       flex: 1;
-      background: #f0f4f2;
+      background: #f1f5f3;
       font-size: 12px;
-      color: #2b3530;
+      font-weight: 600;
     }
 
-    .copy-action-btn {
+    .copy-ref-btn {
       background: var(--primary);
       color: #ffffff;
       border: none;
       border-radius: 9px;
-      padding: 0 13px;
+      padding: 0 14px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .ref-meter-track {
+    .progress-track {
       width: 100%;
       height: 16px;
-      background: #e6ece9;
+      background: #e5ece8;
       border-radius: 999px;
       overflow: hidden;
       margin-top: 10px;
       margin-bottom: 6px;
     }
 
-    .ref-meter-fill {
+    .progress-bar {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--primary), #00b884);
       transition: width 0.35s ease;
     }
 
-    .ref-status-label {
+    .ref-progress-label {
       text-align: center;
       font-size: 12.5px;
       font-weight: 700;
@@ -419,13 +468,13 @@
       margin-bottom: 11px;
     }
 
-    .ref-status-label.done {
+    .ref-progress-label.unlocked {
       color: var(--primary);
     }
 
-    .share-trigger-btn {
+    .share-ref-btn {
       width: 100%;
-      padding: 12.5px;
+      padding: 13px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(45deg, #25d366, #128c7e);
@@ -436,11 +485,11 @@
       box-shadow: 0 5px 15px rgba(18, 140, 126, 0.35);
     }
 
-    .final-claim-btn {
+    .submit-claim-btn {
       display: none;
       width: 100%;
-      margin-top: 9px;
-      padding: 13px;
+      margin-top: 10px;
+      padding: 13.5px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(45deg, var(--accent), var(--accent-dark));
@@ -451,45 +500,56 @@
       box-shadow: 0 6px 18px rgba(244, 42, 65, 0.42);
     }
 
-    .timer-status-card {
+    /* নম্বর সাবমিট করার পর বিস্তারিত কনফার্মেশন কার্ড */
+    .final-receipt-card {
       display: none;
-      margin-top: 12px;
-      background: #e8f5e9;
-      border: 2px solid #2e7d32;
-      border-radius: 12px;
-      padding: 11px;
-      text-align: center;
-    }
-
-    .timer-status-card strong {
-      display: block;
-      color: #1b5e20;
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
-
-    .timer-status-card span {
-      font-size: 13px;
-      font-weight: 700;
-      color: #263238;
-    }
-
-    /* কমেন্ট সেকশন */
-    .comments-block {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1.5px solid var(--border-soft);
+      margin-top: 14px;
+      background: #ecfdf5;
+      border: 2px solid #059669;
+      border-radius: 14px;
+      padding: 14px;
       text-align: left;
     }
 
-    .comments-block h3 {
+    .final-receipt-card h3 {
+      color: #065f46;
+      font-size: 17px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .final-receipt-card p {
+      font-size: 13px;
+      color: #1f2937;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .receipt-meta {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    /* কমেন্ট সেকশন */
+    .comments-wrap {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid #e2e8e5;
+      text-align: left;
+    }
+
+    .comments-wrap h3 {
       font-size: 15.5px;
       color: var(--primary);
       margin-bottom: 10px;
     }
 
-    .comment-field,
-    .comment-area {
+    .c-input, .c-textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1.2px solid #c9d2cd;
@@ -499,7 +559,7 @@
       font-family: inherit;
     }
 
-    .comment-post-btn {
+    .c-btn {
       background: var(--primary);
       color: #ffffff;
       border: none;
@@ -510,11 +570,11 @@
       cursor: pointer;
     }
 
-    .comments-feed {
+    .c-list {
       margin-top: 14px;
     }
 
-    .comment-card {
+    .c-item {
       background: #f7faf8;
       border-left: 3.5px solid var(--accent);
       border-radius: 9px;
@@ -522,635 +582,699 @@
       margin-bottom: 8px;
     }
 
-    .comment-card strong {
+    .c-item strong {
       display: block;
       font-size: 13.5px;
       color: #111815;
       margin-bottom: 2px;
     }
 
-    .comment-card span {
+    .c-item span {
       font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-  <div id="pageShell" class="page-shell">
-    <!-- লোকেশন ও ভাষা বার -->
-    <div class="top-utility-bar">
-      <div class="region-pill">
-        <span id="regionFlag">🌍</span>
-        <span id="regionLabel">Detecting Region...</span>
+  <div class="app-shell">
+    <!-- টপ বার: লোকেশন + ভাষা + সাউন্ড -->
+    <div class="top-bar">
+      <div class="region-badge">
+        <span id="flagIcon">🌍</span>
+        <span id="regionText">Detecting...</span>
       </div>
-      <div class="lang-switcher">
-        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
-        <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
-        <button type="button" class="lang-btn" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
+      <div class="controls-right">
+        <button type="button" class="lang-btn active" data-lang="bn" onclick="changeLanguage('bn')">বাংলা</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="changeLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi" onclick="changeLanguage('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="ur" onclick="changeLanguage('ur')">اردو</button>
+        <button type="button" id="soundToggleBtn" class="sound-btn" onclick="toggleSound()">🔊 Sound: ON</button>
       </div>
     </div>
 
-    <!-- ব্লগ পোস্ট / ক্যাম্পেইন সুইচার -->
-    <div class="post-switcher-bar">
-      <button type="button" class="post-tab active" data-post="16dec" onclick="switchPost('16dec')">
-        Post #1: 16 Dec Spin
+    <!-- আলাদা সেশন / পেজ নেভিগেশন -->
+    <nav class="session-nav">
+      <button type="button" class="session-tab active" data-session="standard" onclick="switchSession('standard')">
+        16 Dec Spin
+        <small id="subStandard">10 - 50 GB</small>
       </button>
-      <button type="button" class="post-tab" data-post="winter" onclick="switchPost('winter')">
-        Post #2: Winter Mega
+      <button type="button" class="session-tab" data-session="winter" onclick="switchSession('winter')">
+        Winter Mega
+        <small id="subWinter">15 - 60 GB</small>
       </button>
-      <button type="button" class="post-tab" data-post="vip" onclick="switchPost('vip')">
-        Post #3: VIP Bonus
+      <button type="button" class="session-tab" data-session="vip" onclick="switchSession('vip')">
+        VIP Session
+        <small id="subVip">30 - 100 GB</small>
       </button>
+    </nav>
+
+    <!-- হাইড করা ক্লেইম পেজ পুনরায় খোলার বাটন -->
+    <div id="reopenBanner" class="reopen-reward-bar" onclick="showClaimPage()">
+      <span id="reopenBannerText">Your Won Reward is Waiting!</span>
+      <span class="reopen-pill">Open Page →</span>
     </div>
 
-    <!-- মূল ওয়েবসাইট কার্ড -->
-    <article class="main-card">
-      <header class="hero-banner">
-        <div id="heroTag" class="hero-tag">SPECIAL EDITION REWARD</div>
-        <h1 id="heroTitle">16 December Special Free GB Spin!</h1>
-        <p id="heroSubtitle">Spin the wheel, complete 10 referrals, and unlock your free reward.</p>
+    <!-- মূল কার্ড -->
+    <main class="main-card">
+      <header class="hero-header">
+        <div id="heroBadge" class="hero-tag">16 DECEMBER SPECIAL</div>
+        <h1 id="heroTitle">Win Free Data &amp; Instant Rewards!</h1>
+        <p id="heroDesc">Spin the wheel, share with 10 friends before timer ends, and claim.</p>
       </header>
 
-      <section class="card-content">
+      <!-- পেজ ভিউ ১: স্পিন পেজ -->
+      <section id="spinPageView" class="view-section">
         <div class="wheel-stage">
-          <div class="wheel-arrow"></div>
-          <canvas id="wheelCanvas" class="wheel-canvas" width="300" height="300"></canvas>
-          <div id="wheelHubText" class="wheel-hub">FREE<br />SPIN</div>
+          <div class="wheel-pointer"></div>
+          <canvas id="spinCanvas" class="wheel-canvas" width="300" height="300"></canvas>
+          <div id="wheelHub" class="wheel-hub">FREE<br />SPIN</div>
         </div>
 
-        <button type="button" id="spinBtn" class="spin-cta" onclick="startWheelSpin()">SPIN NOW</button>
-        <div id="lockTimerText" class="lock-timer-text"></div>
+        <button type="button" id="spinActionBtn" class="spin-btn" onclick="runSpin()">SPIN NOW</button>
+        <div id="spinLockMsg" class="lock-status"></div>
 
         <!-- কমেন্ট সেকশন -->
-        <section class="comments-block">
-          <h3 id="commentsHeading">Verified Winner Comments (6)</h3>
-          <input type="text" id="cName" class="comment-field" placeholder="Your name..." />
-          <textarea id="cMsg" class="comment-area" rows="2" placeholder="Write your comment..."></textarea>
-          <button type="button" id="cPostBtn" class="comment-post-btn" onclick="addNewComment()">Post Comment</button>
+        <div class="comments-wrap">
+          <h3>Verified Winners (6 Comments)</h3>
+          <input type="text" id="commentUser" class="c-input" placeholder="Your name..." />
+          <textarea id="commentBody" class="c-textarea" rows="2" placeholder="Write your comment..."></textarea>
+          <button type="button" class="c-btn" onclick="submitComment()">Post Comment</button>
 
-          <div id="commentsFeed" class="comments-feed">
-            <div class="comment-card">
+          <div id="commentsList" class="c-list">
+            <div class="c-item">
               <strong>Rakibul Islam</strong>
-              <span>I got it! Spun the wheel, completed referrals, and unlocked my reward fast.</span>
+              <span>I got it! Spun in the standard session, completed 10 referrals, and received my bonus.</span>
             </div>
-            <div class="comment-card">
+            <div class="c-item">
               <strong>Sadia Afrin</strong>
-              <span>I got it! Best special offer ever. Thanks a lot!</span>
+              <span>I got it! VIP session has huge rewards, very smooth experience.</span>
             </div>
-            <div class="comment-card">
+            <div class="c-item">
               <strong>Tanvir Ahmed</strong>
-              <span>I got it on my first spin! Everyone should try once.</span>
+              <span>I got it! Shared the referral slogan with friends and unlocked it in 20 minutes.</span>
             </div>
-            <div class="comment-card">
+            <div class="c-item">
               <strong>Nusrat Jahan</strong>
-              <span>I got it! Sending warm wishes on this special day.</span>
+              <span>I got it! Best reward hub for 16 December celebration.</span>
             </div>
-            <div class="comment-card">
+            <div class="c-item">
               <strong>Mehedi Hasan</strong>
-              <span>I got it! Bonus unlocked right after completing the shares.</span>
+              <span>I got it! Submitted my number after 10 referrals and got confirmation right away.</span>
             </div>
-            <div class="comment-card">
+            <div class="c-item">
               <strong>Fariha Tasnim</strong>
-              <span>I got it! Such a smooth and exciting reward page.</span>
+              <span>I got it! Love the separate VIP session and sound effects.</span>
             </div>
           </div>
-        </section>
-      </section>
-    </article>
-  </div>
-
-  <!-- পপ-আপ মোডাল -->
-  <div id="rewardModal" class="modal-overlay">
-    <div class="modal-dialog-box">
-      <button type="button" class="close-x-btn" onclick="closeModal()">✕</button>
-      <h2 id="modalCongratsTitle">Congratulations!</h2>
-      <div id="modalPrizeBanner" class="won-banner">You Won 10 GB Free Internet!</div>
-
-      <div id="modalRuleText" class="rule-alert">
-        Enter your number/details and complete all 10 referrals to unlock your reward. No reward is granted without 10 referrals.
-      </div>
-
-      <div class="field-group">
-        <label id="labelPhone" for="phoneInput">Mobile Number / Account:</label>
-        <input type="text" id="phoneInput" placeholder="01XXXXXXXXX / ID" />
-      </div>
-
-      <div class="field-group">
-        <label id="labelOperator" for="operatorSelect">Operator / Others:</label>
-        <select id="operatorSelect" onchange="handleOperatorChange()">
-          <option value="">-- Select Option or Others --</option>
-          <option value="Grameenphone">Grameenphone</option>
-          <option value="Robi">Robi</option>
-          <option value="Banglalink">Banglalink</option>
-          <option value="Airtel">Airtel</option>
-          <option value="Others">Others</option>
-        </select>
-      </div>
-
-      <div id="othersExtraField" class="field-group" style="display:none;">
-        <input type="text" id="othersExtraInput" placeholder="Enter Others details..." />
-      </div>
-
-      <div class="field-group">
-        <label id="labelRefLink" for="autoShareInput">Your Auto Referral Link:</label>
-        <div class="ref-link-row">
-          <input type="text" id="autoShareInput" readonly />
-          <button type="button" id="copyBtn" class="copy-action-btn" onclick="copyShareLink()">Copy</button>
         </div>
-      </div>
+      </section>
 
-      <div class="ref-meter-track">
-        <div id="refMeterFill" class="ref-meter-fill"></div>
-      </div>
-      <div id="refStatusLabel" class="ref-status-label">Referrals: 0 / 10 (0%)</div>
+      <!-- পেজ ভিউ ২: আলাদা ক্লেইম ও রেফারেল পেজ -->
+      <section id="claimPageView" class="view-section">
+        <div class="claim-top-bar">
+          <span id="sessionIndicator" class="session-pill">Session: 16 Dec Spin</span>
+          <button type="button" class="hide-page-btn" title="Hide and return to wheel" onclick="hideClaimPage()">✕</button>
+        </div>
 
-      <button type="button" id="shareBtn" class="share-trigger-btn" onclick="triggerShareAndAd()">
-        Share Now (0 / 10)
-      </button>
+        <h2 class="congrats-headline">Congratulations!</h2>
+        <div id="wonRewardDisplay" class="won-reward-strip">You Won 20 GB!</div>
 
-      <button type="button" id="finalClaimBtn" class="final-claim-btn" onclick="triggerFinalClaim()">
-        Claim Reward Now
-      </button>
+        <!-- ৩ ঘণ্টার রেফার সময়সীমা -->
+        <div id="refDeadlineBox" class="deadline-banner">
+          Referral Time Left: 03:00:00 (Complete 10 referrals before time expires)
+        </div>
 
-      <div id="timerBox" class="timer-status-card">
-        <strong id="timerTitle">Activation Timer Active</strong>
-        <span id="timerClock">Remaining: 01:00:00</span>
-      </div>
-    </div>
+        <!-- নির্বাচিত ভাষার শেয়ার স্লোগান প্রিভিউ -->
+        <div id="sloganPreview" class="slogan-preview-box"></div>
+
+        <div class="field-block">
+          <label for="userNumberInput">Mobile Number / Account ID:</label>
+          <input type="text" id="userNumberInput" placeholder="01XXXXXXXXX / Account" />
+        </div>
+
+        <div class="field-block">
+          <label for="methodSelect">Select Operator / Payment / Others:</label>
+          <select id="methodSelect" onchange="toggleOthersBox()">
+            <option value="">-- Choose Operator or Others --</option>
+            <option value="Grameenphone">Grameenphone</option>
+            <option value="Robi">Robi</option>
+            <option value="Banglalink">Banglalink</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Jio / Vi / Airtel IN">Jio / Vi / Airtel (India)</option>
+            <option value="Jazz / Zong / Telenor">Jazz / Zong / Telenor (PK)</option>
+            <option value="US Carrier / PayPal">US Carrier / PayPal</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+
+        <div id="othersInputWrap" class="field-block" style="display:none;">
+          <input type="text" id="othersCustomText" placeholder="Enter Others operator or method..." />
+        </div>
+
+        <div class="field-block">
+          <label for="uniqueRefInput">Your Unique Session Referral Link:</label>
+          <div class="ref-code-row">
+            <input type="text" id="uniqueRefInput" readonly />
+            <button type="button" class="copy-ref-btn" onclick="copyUniqueRef()">Copy</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="refProgressBar" class="progress-bar"></div>
+        </div>
+        <div id="refProgressText" class="ref-progress-label">Referrals: 0 / 10 (0%) - 10 Required</div>
+
+        <button type="button" id="shareRefBtn" class="share-ref-btn" onclick="shareWithSloganAndAd()">
+          Share Referral Link (0 / 10)
+        </button>
+
+        <button type="button" id="finalSubmitBtn" class="submit-claim-btn" onclick="finalizeRewardSubmission()">
+          Submit Number &amp; Confirm Reward
+        </button>
+
+        <!-- সাবমিট করার পর বিস্তারিত কনফার্মেশন বক্স -->
+        <div id="finalReceiptCard" class="final-receipt-card">
+          <h3>🎉 Congratulations! Submission Confirmed</h3>
+          <p id="receiptWaitMessage">
+            Your reward request has been verified! Please wait 15 minutes to 2 hours for automatic delivery to your account.
+          </p>
+          <div id="receiptDetails" class="receipt-meta"></div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
-    // 1. আপনার ডিরেক্ট অ্যাড লিংক এখানে বসান
+    // ১. আপনার ডিরেক্ট অ্যাড লিংক এখানে বসান
     const DIRECT_AD_URL = "YOUR_DIRECT_AD_LINK_HERE";
 
-    // 2. বাধ্যতামূলক রেফার সংখ্যা (১০টি)
+    // ২. বাধ্যতামূলক রেফার সংখ্যা ও সময়সীমা
     const REQUIRED_REFERRALS = 10;
-
-    // 3. স্পিন লক সময় (মিনিটে)
     const SPIN_LOCK_MINUTES = 5;
-    const SPIN_LOCK_MS = SPIN_LOCK_MINUTES * 60 * 1000;
+    const REFERRAL_WINDOW_HOURS = 3; // ৩ ঘণ্টার মধ্যে রেফার করতে হবে
 
-    // 4. রেফার পূরণের পর টাইমার (সেকেন্ডে - ১ ঘণ্টা = 3600)
-    const ACTIVATION_SECONDS = 3600;
+    // ৩. দেশ অনুযায়ী কারেন্সি/ডাটা ইউনিট ও ভাষা কনফিগারেশন
+    const REGION_CONFIG = {
+      BD: { flag: "🇧🇩", name: "Bangladesh (BD)", lang: "bn", unit: "GB", mult: 1 },
+      IN: { flag: "🇮🇳", name: "India (IN)", lang: "hi", unit: "GB", mult: 1 },
+      PK: { flag: "🇵🇰", name: "Pakistan (PK)", lang: "ur", unit: "GB", mult: 1 },
+      US: { flag: "🇺🇸", name: "United States (US)", lang: "en", unit: "USD $", mult: 2 },
+      GLOBAL: { flag: "🌐", name: "Global Edition", lang: "en", unit: "GB", mult: 1 }
+    };
 
-    // বিভিন্ন পোস্ট/ক্যাম্পেইনের কনফিগারেশন
-    const POSTS = {
-      "16dec": {
-        tag: { en: "16 DECEMBER SPECIAL", bn: "১৬ই ডিসেম্বর স্পেশাল", hi: "16 दिसंबर स्पेशल", ur: "16 دسمبر اسپیشل" },
-        title: {
-          en: "16 December Special Free GB Spin!",
-          bn: "১৬ই ডিসেম্বর বিজয় দিবস ফ্রি জিবি স্পিন!",
-          hi: "16 दिसंबर विशेष फ्री जीबी स्पिन!",
-          ur: "16 دسمبر خصوصی مفت جی بی اسپن!"
-        },
-        subtitle: {
-          en: "Spin the wheel, complete 10 referrals, and claim your bonus.",
-          bn: "চাকা ঘুরিয়ে ১০টি রেফার পূরণ করে আপনার বোনাস নিন।",
-          hi: "पहिया घुमाएं, 10 रेफरल पूरे करें और अपना बोनस पाएं।",
-          ur: "وہیل گھمائیں، 10 ریفرلز مکمل کریں اور اپنا انعام حاصل کریں۔"
-        },
+    // ৪. প্রতি ভাষার আলাদা শেয়ার স্লোগান (অংশগ্রহণ করুন এবং ১০ জিবি থেকে ৫০ জিবি জিতে নিন)
+    const SHARE_SLOGANS = {
+      bn: "অংশগ্রহণ করুন এবং 10 GB থেকে শুরু করে 50 GB পর্যন্ত ফ্রি জিতে নিন! এখনই স্পিন করে আপনার রিওয়ার্ড বুঝে নিন:",
+      en: "Participate now and win from 10 GB up to 50 GB free rewards! Spin the wheel and claim yours today:",
+      hi: "अभी भाग लें और 10 GB से लेकर 50 GB तक फ्री जीतें! अभी स्पिन करें और अपना इनाम पाएं:",
+      ur: "ابھی حصہ لیں اور 10 GB سے لے کر 50 GB تک مفت جیتیں! ابھی اسپن کریں اور اپنا انعام حاصل کریں:"
+    };
+
+    // ৫. ৩টি আলাদা সেশন (Standard, Winter, VIP)
+    const SESSIONS = {
+      standard: {
+        name: "16 Dec Spin",
+        themeClass: "",
+        badge: "16 DECEMBER SPECIAL",
+        title: "16 December Free Reward Spin!",
+        desc: "Spin the wheel, share with 10 friends within 3 hours, and claim.",
         hub: "16 DEC\nSPIN",
-        slices: ["2 GB", "5 GB", "10 GB", "15 GB", "20 GB", "50 GB"]
+        baseValues: [10, 15, 20, 30, 40, 50],
+        colors: ["#006a4e", "#f42a41", "#00875a", "#d91e36", "#00523c", "#b81429"]
       },
-      "winter": {
-        tag: { en: "WINTER MEGA OFFER", bn: "উইন্টার মেগা অফার", hi: "विंटर मेगा ऑफर", ur: "ونٹر میگا آفر" },
-        title: {
-          en: "Winter Mega Data & Reward Spin!",
-          bn: "উইন্টার মেগা ডাটা ও রিওয়ার্ড স্পিন!",
-          hi: "विंटर मेगा डेटा और रिवॉर्ड स्पिन!",
-          ur: "ونٹر میگا ڈیٹا اور انعام اسپن!"
-        },
-        subtitle: {
-          en: "Win special seasonal data packs after 10 referrals.",
-          bn: "১০টি রেফার সম্পন্ন করে বিশেষ সিজনাল ডাটা প্যাক জিতুন।",
-          hi: "10 रेफरल के बाद विशेष डेटा पैक जीतें।",
-          ur: "10 ریفرلز کے بعد خصوصی ڈیٹا پیک جیتیں۔"
-        },
-        hub: "WINTER\nGIFT",
-        slices: ["3 GB", "8 GB", "12 GB", "25 GB", "30 GB", "60 GB"]
+      winter: {
+        name: "Winter Mega",
+        themeClass: "theme-winter",
+        badge: "WINTER MEGA EDITION",
+        title: "Winter Mega Bonus Wheel!",
+        desc: "Bigger seasonal rewards! Complete 10 referrals to unlock.",
+        hub: "WINTER\nMEGA",
+        baseValues: [15, 20, 30, 40, 50, 60],
+        colors: ["#0284c7", "#f59e0b", "#0369a1", "#e11d48", "#075985", "#10b981"]
       },
-      "vip": {
-        tag: { en: "VIP FAST PASS", bn: "ভিআইপি ফাস্ট পাস", hi: "वीआईपी फास्ट पास", ur: "وی آئی پی فاسٹ پاس" },
-        title: {
-          en: "VIP Exclusive Bonus Wheel!",
-          bn: "ভিআইপি এক্সক্লুসিভ বোনাস হুইল!",
-          hi: "वीआईपी एक्सक्लूसिव बोनस व्हील!",
-          ur: "وی آئی پی خصوصی بونس وہیل!"
-        },
-        subtitle: {
-          en: "Exclusive spin rewards unlocked upon 10 referrals.",
-          bn: "১০টি রেফার পূরণ হলেই এক্সক্লুসিভ রিওয়ার্ড আনলক হবে।",
-          hi: "10 रेफरल पूरे होने पर एक्सक्लूसिव रिवॉर्ड अनलॉक होगा।",
-          ur: "10 ریفرلز مکمل ہونے پر خصوصی انعام انلاک ہوگا۔"
-        },
-        hub: "VIP\nBONUS",
-        slices: ["5 GB", "10 GB", "20 GB", "30 GB", "40 GB", "100 GB"]
+      vip: {
+        name: "VIP Session",
+        themeClass: "theme-vip",
+        badge: "VIP EXCLUSIVE HIGH REWARD",
+        title: "VIP High-Value Spin Session!",
+        desc: "Exclusive VIP pool with maximum rewards! 10 referrals required.",
+        hub: "VIP\nCLUB",
+        baseValues: [30, 40, 50, 70, 85, 100],
+        colors: ["#6d28d9", "#f59e0b", "#7e22ce", "#e11d48", "#4c1d95", "#059669"]
       }
     };
 
-    // ভাষা অনুবাদ ডিকশনারি
-    const I18N = {
-      en: {
-        spinBtn: "SPIN NOW",
-        commentsHeading: "Verified Winner Comments (6)",
-        namePh: "Your name...",
-        msgPh: "Write your comment...",
-        postBtn: "Post Comment",
-        congrats: "Congratulations!",
-        wonPrefix: "You Won ",
-        wonSuffix: " Free Reward!",
-        rule: "Enter your number/details and complete all 10 referrals to unlock your reward. No reward is granted without 10 referrals.",
-        phoneLabel: "Mobile Number / Account:",
-        opLabel: "Operator / Others:",
-        refLabel: "Your Auto Referral Link:",
-        copyBtn: "Copy",
-        claimBtn: "Claim Reward Now",
-        timerTitle: "Activation Timer Active",
-        remaining: "Remaining: "
-      },
-      bn: {
-        spinBtn: "SPIN NOW (স্পিন করুন)",
-        commentsHeading: "Verified Winner Comments (6)",
-        namePh: "Your name...",
-        msgPh: "Write your comment...",
-        postBtn: "Post Comment",
-        congrats: "Congratulations!",
-        wonPrefix: "You Won ",
-        wonSuffix: " Reward!",
-        rule: "Complete all 10 referrals to unlock your reward. Without 10 referrals, the reward cannot be claimed.",
-        phoneLabel: "Mobile Number / Account:",
-        opLabel: "Operator / Others:",
-        refLabel: "Your Auto Referral Link:",
-        copyBtn: "Copy",
-        claimBtn: "Claim Reward Now",
-        timerTitle: "Activation Timer Active",
-        remaining: "Remaining: "
-      },
-      hi: {
-        spinBtn: "SPIN NOW",
-        commentsHeading: "Verified Winner Comments (6)",
-        namePh: "Your name...",
-        msgPh: "Write your comment...",
-        postBtn: "Post Comment",
-        congrats: "Congratulations!",
-        wonPrefix: "You Won ",
-        wonSuffix: " Free Reward!",
-        rule: "Complete all 10 referrals to unlock your reward. No reward without 10 referrals.",
-        phoneLabel: "Mobile Number / Account:",
-        opLabel: "Operator / Others:",
-        refLabel: "Your Auto Referral Link:",
-        copyBtn: "Copy",
-        claimBtn: "Claim Reward Now",
-        timerTitle: "Activation Timer Active",
-        remaining: "Remaining: "
-      },
-      ur: {
-        spinBtn: "SPIN NOW",
-        commentsHeading: "Verified Winner Comments (6)",
-        namePh: "Your name...",
-        msgPh: "Write your comment...",
-        postBtn: "Post Comment",
-        congrats: "Congratulations!",
-        wonPrefix: "You Won ",
-        wonSuffix: " Free Reward!",
-        rule: "Complete all 10 referrals to unlock your reward. No reward without 10 referrals.",
-        phoneLabel: "Mobile Number / Account:",
-        opLabel: "Operator / Others:",
-        refLabel: "Your Auto Referral Link:",
-        copyBtn: "Copy",
-        claimBtn: "Claim Reward Now",
-        timerTitle: "Activation Timer Active",
-        remaining: "Remaining: "
-      }
+    let currentRegion = REGION_CONFIG.BD;
+    let currentLang = "bn";
+    let activeSessionKey = "standard";
+    let soundEnabled = true;
+    let wheelAngle = 0;
+    let spinning = false;
+    let lockInterval = null;
+    let deadlineInterval = null;
+
+    // প্রতি সেশনের আলাদা স্টেট (যাতে সেশন বদলালেও ডাটা সংরক্ষিত থাকে)
+    const sessionStates = {
+      standard: { wonReward: null, refs: 0, refCode: "BD16-" + Math.floor(100000 + Math.random() * 900000), deadline: 0, submitted: false },
+      winter: { wonReward: null, refs: 0, refCode: "WIN-" + Math.floor(100000 + Math.random() * 900000), deadline: 0, submitted: false },
+      vip: { wonReward: null, refs: 0, refCode: "VIP-" + Math.floor(100000 + Math.random() * 900000), deadline: 0, submitted: false }
     };
 
-    const SLICE_COLORS = ["#006a4e", "#f42a41", "#00875a", "#d91e36", "#00523c", "#b81429"];
-    let currentLang = "en";
-    let currentPostKey = "16dec";
-    let lastWonLabel = "10 GB";
-    let currentDeg = 0;
-    let isSpinning = false;
-    let referralCount = 0;
-    let lockTimerId = null;
-    let activationTimerId = null;
+    // Web Audio API দিয়ে স্পিন ও অভিনন্দন সাউন্ড তৈরি
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      return audioCtx;
+    }
 
-    const canvas = document.getElementById("wheelCanvas");
-    const ctx = canvas.getContext("2d");
+    function playTickSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.05);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.055);
+    }
+
+    function playWinMelody() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const start = ctx.currentTime + idx * 0.12;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.22, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.36);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+
+    // কারেন্সি/ডাটা ইউনিট অনুযায়ী স্লাইস লেবেল বের করা
+    function getSessionLabels(sessionKey) {
+      const s = SESSIONS[sessionKey];
+      return s.baseValues.map((val) => {
+        const amount = val * currentRegion.mult;
+        if (currentRegion.unit === "USD $") {
+          return "$" + amount;
+        }
+        return amount + " " + currentRegion.unit;
+      });
+    }
+
+    // চাকা আঁকা
+    const canvas = document.getElementById("spinCanvas");
+    const ctx2d = canvas.getContext("2d");
 
     function renderWheel() {
-      const slices = POSTS[currentPostKey].slices;
-      const count = slices.length;
+      const s = SESSIONS[activeSessionKey];
+      const labels = getSessionLabels(activeSessionKey);
+      const count = labels.length;
       const arc = (Math.PI * 2) / count;
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
       const r = canvas.width / 2;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let i = 0; i < count; i++) {
         const start = i * arc - Math.PI / 2;
         const end = start + arc;
 
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r, start, end);
-        ctx.closePath();
-        ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
-        ctx.stroke();
+        ctx2d.beginPath();
+        ctx2d.moveTo(cx, cy);
+        ctx2d.arc(cx, cy, r, start, end);
+        ctx2d.closePath();
+        ctx2d.fillStyle = s.colors[i % s.colors.length];
+        ctx2d.fill();
+        ctx2d.lineWidth = 2;
+        ctx2d.strokeStyle = "#ffffff";
+        ctx2d.stroke();
 
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(start + arc / 2);
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 19px Poppins, sans-serif";
-        ctx.fillText(slices[i], r - 20, 7);
-        ctx.restore();
+        ctx2d.save();
+        ctx2d.translate(cx, cy);
+        ctx2d.rotate(start + arc / 2);
+        ctx2d.textAlign = "right";
+        ctx2d.fillStyle = "#ffffff";
+        ctx2d.font = "bold 18px Poppins, sans-serif";
+        ctx2d.fillText(labels[i], r - 18, 6);
+        ctx2d.restore();
       }
     }
 
-    function applyTextContent() {
-      const post = POSTS[currentPostKey];
-      const dict = I18N[currentLang] || I18N.en;
+    function updateSessionRangesUI() {
+      const unitPrefix = currentRegion.unit === "USD $" ? "$" : "";
+      const unitSuffix = currentRegion.unit === "USD $" ? "" : " " + currentRegion.unit;
+      const m = currentRegion.mult;
 
-      document.getElementById("heroTag").textContent = post.tag[currentLang] || post.tag.en;
-      document.getElementById("heroTitle").textContent = post.title[currentLang] || post.title.en;
-      document.getElementById("heroSubtitle").textContent = post.subtitle[currentLang] || post.subtitle.en;
-      document.getElementById("wheelHubText").innerHTML = post.hub.replace("\n", "<br />");
-
-      document.getElementById("spinBtn").textContent = dict.spinBtn;
-      document.getElementById("commentsHeading").textContent = dict.commentsHeading;
-      document.getElementById("cName").placeholder = dict.namePh;
-      document.getElementById("cMsg").placeholder = dict.msgPh;
-      document.getElementById("cPostBtn").textContent = dict.postBtn;
-
-      document.getElementById("modalCongratsTitle").textContent = dict.congrats;
-      document.getElementById("modalPrizeBanner").textContent = dict.wonPrefix + lastWonLabel + dict.wonSuffix;
-      document.getElementById("modalRuleText").textContent = dict.rule;
-      document.getElementById("labelPhone").textContent = dict.phoneLabel;
-      document.getElementById("labelOperator").textContent = dict.opLabel;
-      document.getElementById("labelRefLink").textContent = dict.refLabel;
-      document.getElementById("copyBtn").textContent = dict.copyBtn;
-      document.getElementById("finalClaimBtn").textContent = dict.claimBtn;
-      document.getElementById("timerTitle").textContent = dict.timerTitle;
-
-      updateReferralUI();
+      document.getElementById("subStandard").textContent = unitPrefix + (10 * m) + " - " + (50 * m) + unitSuffix;
+      document.getElementById("subWinter").textContent = unitPrefix + (15 * m) + " - " + (60 * m) + unitSuffix;
+      document.getElementById("subVip").textContent = unitPrefix + (30 * m) + " - " + (100 * m) + unitSuffix;
     }
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-      });
-      applyTextContent();
-    }
+    // সেশন পরিবর্তন (আলাদা পেজ/সেশন)
+    function switchSession(key) {
+      activeSessionKey = key;
+      const s = SESSIONS[key];
 
-    function switchPost(postKey) {
-      currentPostKey = postKey;
-      document.querySelectorAll(".post-tab").forEach((tab) => {
-        tab.classList.toggle("active", tab.getAttribute("data-post") === postKey);
+      document.body.className = s.themeClass;
+      document.querySelectorAll(".session-tab").forEach((t) => {
+        t.classList.toggle("active", t.getAttribute("data-session") === key);
       });
+
+      document.getElementById("heroBadge").textContent = s.badge;
+      document.getElementById("heroTitle").textContent = s.title;
+      document.getElementById("heroDesc").textContent = s.desc;
+      document.getElementById("wheelHub").innerHTML = s.hub.replace("\n", "<br />");
+
       renderWheel();
-      applyTextContent();
+      checkSpinLock();
+
+      const state = sessionStates[key];
+      if (state.wonReward) {
+        // এই সেশনে আগেই জিতে থাকলে সরাসরি ক্লেইম পেজ বা রিওপেন বাটন দেখাবে
+        showClaimPage();
+      } else {
+        document.getElementById("claimPageView").style.display = "none";
+        document.getElementById("spinPageView").style.display = "block";
+        document.getElementById("reopenBanner").classList.remove("visible");
+      }
     }
 
-    // ভিজিটরের দেশ শনাক্ত করে অটো-ভাষা ও ব্যানার সেট করা
-    function detectCountryAndLanguage() {
-      const countryToLang = {
-        BD: { flag: "🇧🇩", name: "Bangladesh (BD)", lang: "bn" },
-        IN: { flag: "🇮🇳", name: "India (IN)", lang: "hi" },
-        PK: { flag: "🇵🇰", name: "Pakistan (PK)", lang: "ur" },
-        US: { flag: "🇺🇸", name: "United States (US)", lang: "en" }
-      };
+    function changeLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+      refreshClaimPageUI();
+    }
 
+    // দেশ শনাক্ত করে ভাষা ও কারেন্সি ইউনিট সেট করা
+    function detectVisitorRegion() {
       fetch("https://ipapi.co/json/")
         .then((res) => res.json())
         .then((data) => {
           const code = (data && data.country_code) ? data.country_code.toUpperCase() : "GLOBAL";
-          const info = countryToLang[code] || {
-            flag: "🌐",
-            name: (data && data.country_name) ? data.country_name + " (" + code + ")" : "Global",
-            lang: "en"
-          };
-          document.getElementById("regionFlag").textContent = info.flag;
-          document.getElementById("regionLabel").textContent = info.name;
-          setLanguage(info.lang);
+          currentRegion = REGION_CONFIG[code] || REGION_CONFIG.GLOBAL;
+          document.getElementById("flagIcon").textContent = currentRegion.flag;
+          document.getElementById("regionText").textContent = currentRegion.name;
+          changeLanguage(currentRegion.lang);
+          updateSessionRangesUI();
+          renderWheel();
         })
         .catch(() => {
-          document.getElementById("regionFlag").textContent = "🌐";
-          document.getElementById("regionLabel").textContent = "Global Visitor";
-          setLanguage("en");
+          currentRegion = REGION_CONFIG.BD;
+          document.getElementById("flagIcon").textContent = currentRegion.flag;
+          document.getElementById("regionText").textContent = currentRegion.name;
+          updateSessionRangesUI();
+          renderWheel();
         });
     }
 
-    // বর্তমান সাইট URL থেকে অটোমেটিক রেফার লিংক তৈরি
-    const baseUrl = window.location.href.split("?")[0];
-    const generatedRefUrl = baseUrl + "?ref=" + Math.floor(100000 + Math.random() * 900000);
-    document.getElementById("autoShareInput").value = generatedRefUrl;
-
-    function updateSpinLockUI() {
-      const lockUntil = Number(localStorage.getItem("gh_spin_lock_until") || 0);
+    function checkSpinLock() {
+      const storageKey = "lock_session_" + activeSessionKey;
+      const lockUntil = Number(localStorage.getItem(storageKey) || 0);
       const now = Date.now();
-      const btn = document.getElementById("spinBtn");
-      const label = document.getElementById("lockTimerText");
+      const btn = document.getElementById("spinActionBtn");
+      const msg = document.getElementById("spinLockMsg");
 
       if (lockUntil > now) {
         btn.disabled = true;
-        const diff = lockUntil - now;
-        const m = Math.floor(diff / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        label.textContent = "Spin Locked: Next spin in " + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
-        if (!lockTimerId) {
-          lockTimerId = setInterval(updateSpinLockUI, 1000);
+        const rem = lockUntil - now;
+        const m = Math.floor(rem / 60000);
+        const s = Math.floor((rem % 60000) / 1000);
+        msg.textContent = "Session Locked! Next spin in " + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        if (!lockInterval) {
+          lockInterval = setInterval(checkSpinLock, 1000);
         }
       } else {
-        if (lockTimerId) {
-          clearInterval(lockTimerId);
-          lockTimerId = null;
+        if (lockInterval) {
+          clearInterval(lockInterval);
+          lockInterval = null;
         }
-        localStorage.removeItem("gh_spin_lock_until");
+        localStorage.removeItem(storageKey);
         btn.disabled = false;
-        label.textContent = "";
+        msg.textContent = "";
       }
     }
 
-    function openModal() {
-      document.getElementById("rewardModal").classList.add("show");
-      document.getElementById("pageShell").classList.add("blurred");
-    }
-
-    function closeModal() {
-      document.getElementById("rewardModal").classList.remove("show");
-      document.getElementById("pageShell").classList.remove("blurred");
-    }
-
-    function startWheelSpin() {
-      if (isSpinning) return;
-      const lockUntil = Number(localStorage.getItem("gh_spin_lock_until") || 0);
-      if (lockUntil > Date.now()) {
-        updateSpinLockUI();
+    function runSpin() {
+      if (spinning) return;
+      const storageKey = "lock_session_" + activeSessionKey;
+      if (Number(localStorage.getItem(storageKey) || 0) > Date.now()) {
+        checkSpinLock();
         return;
       }
 
-      isSpinning = true;
-      document.getElementById("spinBtn").disabled = true;
-      referralCount = 0;
-      document.getElementById("finalClaimBtn").style.display = "none";
-      document.getElementById("timerBox").style.display = "none";
-      updateReferralUI();
+      spinning = true;
+      document.getElementById("spinActionBtn").disabled = true;
 
-      const extraDeg = Math.floor(Math.random() * 360) + 1800;
-      currentDeg += extraDeg;
-      canvas.style.transform = "rotate(" + currentDeg + "deg)";
+      // ঘূর্ণনের সময় টিক-টিক সাউন্ড চালানো
+      let ticks = 0;
+      const tickTimer = setInterval(() => {
+        playTickSound();
+        ticks++;
+        if (ticks >= 24) clearInterval(tickTimer);
+      }, 165);
+
+      const extra = Math.floor(Math.random() * 360) + 1800;
+      wheelAngle += extra;
+      canvas.style.transform = "rotate(" + wheelAngle + "deg)";
 
       setTimeout(() => {
-        const slices = POSTS[currentPostKey].slices;
-        const normalized = (360 - (currentDeg % 360)) % 360;
-        const sliceAngle = 360 / slices.length;
-        const idx = Math.floor(normalized / sliceAngle);
-        lastWonLabel = slices[idx];
+        clearInterval(tickTimer);
+        const labels = getSessionLabels(activeSessionKey);
+        const norm = (360 - (wheelAngle % 360)) % 360;
+        const sliceDeg = 360 / labels.length;
+        const idx = Math.floor(norm / sliceDeg);
 
-        const dict = I18N[currentLang] || I18N.en;
-        document.getElementById("modalPrizeBanner").textContent = dict.wonPrefix + lastWonLabel + dict.wonSuffix;
-        localStorage.setItem("gh_spin_lock_until", String(Date.now() + SPIN_LOCK_MS));
+        const state = sessionStates[activeSessionKey];
+        state.wonReward = labels[idx];
+        state.refs = 0;
+        state.submitted = false;
+        state.deadline = Date.now() + REFERRAL_WINDOW_HOURS * 3600 * 1000;
 
-        isSpinning = false;
-        updateSpinLockUI();
-        openModal();
+        localStorage.setItem(storageKey, String(Date.now() + SPIN_LOCK_MINUTES * 60 * 1000));
+        spinning = false;
+        checkSpinLock();
+
+        // অভিনন্দন শব্দ বাজবে এবং আলাদা ক্লেইম পেজ ওপেন হবে
+        playWinMelody();
+        showClaimPage();
       }, 4300);
     }
 
-    function handleOperatorChange() {
-      const val = document.getElementById("operatorSelect").value;
-      document.getElementById("othersExtraField").style.display = (val === "Others") ? "block" : "none";
+    function showClaimPage() {
+      const state = sessionStates[activeSessionKey];
+      if (!state.wonReward) return;
+
+      document.getElementById("spinPageView").style.display = "none";
+      document.getElementById("claimPageView").style.display = "block";
+      document.getElementById("reopenBanner").classList.remove("visible");
+
+      refreshClaimPageUI();
+      startReferralDeadlineTimer();
     }
 
-    function copyShareLink() {
-      const input = document.getElementById("autoShareInput");
-      input.select();
-      input.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(input.value);
-      alert("Referral link copied!");
+    function hideClaimPage() {
+      document.getElementById("claimPageView").style.display = "none";
+      document.getElementById("spinPageView").style.display = "block";
+
+      const state = sessionStates[activeSessionKey];
+      if (state.wonReward) {
+        document.getElementById("reopenBannerText").textContent =
+          "Won " + state.wonReward + " (" + SESSIONS[activeSessionKey].name + ") - Click to Continue!";
+        document.getElementById("reopenBanner").classList.add("visible");
+      }
     }
 
-    function updateReferralUI() {
-      const pct = Math.min(100, Math.round((referralCount / REQUIRED_REFERRALS) * 100));
-      document.getElementById("refMeterFill").style.width = pct + "%";
+    function getUniqueReferralUrl() {
+      const state = sessionStates[activeSessionKey];
+      const base = window.location.href.split("?")[0];
+      return base + "?session=" + activeSessionKey + "&ref=" + state.refCode + "&lang=" + currentLang;
+    }
 
-      const statusEl = document.getElementById("refStatusLabel");
-      const shareBtn = document.getElementById("shareBtn");
+    function refreshClaimPageUI() {
+      const state = sessionStates[activeSessionKey];
+      if (!state.wonReward) return;
 
-      if (referralCount < REQUIRED_REFERRALS) {
-        statusEl.className = "ref-status-label";
-        statusEl.textContent = "Referrals: " + referralCount + " / " + REQUIRED_REFERRALS + " (" + pct + "%) - 10 Required";
-        shareBtn.textContent = "Share Now (" + referralCount + " / " + REQUIRED_REFERRALS + ")";
+      document.getElementById("sessionIndicator").textContent = "Session: " + SESSIONS[activeSessionKey].name + " (" + state.refCode + ")";
+      document.getElementById("wonRewardDisplay").textContent = "You Won " + state.wonReward + "!";
+
+      const slogan = SHARE_SLOGANS[currentLang] || SHARE_SLOGANS.en;
+      const refUrl = getUniqueReferralUrl();
+      document.getElementById("sloganPreview").textContent = "Share Slogan: \"" + slogan + " " + refUrl + "\"";
+      document.getElementById("uniqueRefInput").value = refUrl;
+
+      const pct = Math.min(100, Math.round((state.refs / REQUIRED_REFERRALS) * 100));
+      document.getElementById("refProgressBar").style.width = pct + "%";
+
+      const pText = document.getElementById("refProgressText");
+      const sBtn = document.getElementById("shareRefBtn");
+      const cBtn = document.getElementById("finalSubmitBtn");
+
+      if (state.refs < REQUIRED_REFERRALS) {
+        pText.className = "ref-progress-label";
+        pText.textContent = "Referrals: " + state.refs + " / " + REQUIRED_REFERRALS + " (" + pct + "%) - 10 Required";
+        sBtn.textContent = "Share Referral Link (" + state.refs + " / " + REQUIRED_REFERRALS + ")";
+        cBtn.style.display = "none";
       } else {
-        statusEl.className = "ref-status-label done";
-        statusEl.textContent = "10 / 10 Referrals Completed! Unlocked!";
-        shareBtn.textContent = "10 / 10 Referrals Completed";
-        document.getElementById("finalClaimBtn").style.display = "block";
+        pText.className = "ref-progress-label unlocked";
+        pText.textContent = "10 / 10 Referrals Completed! Enter Number & Submit Below";
+        sBtn.textContent = "10 / 10 Referrals Completed";
+        cBtn.style.display = "block";
       }
+
+      document.getElementById("finalReceiptCard").style.display = state.submitted ? "block" : "none";
     }
 
-    function triggerShareAndAd() {
-      const phoneVal = document.getElementById("phoneInput").value.trim();
-      const opVal = document.getElementById("operatorSelect").value;
+    function startReferralDeadlineTimer() {
+      if (deadlineInterval) clearInterval(deadlineInterval);
+      deadlineInterval = setInterval(() => {
+        const state = sessionStates[activeSessionKey];
+        if (!state || !state.deadline) return;
 
-      if (!phoneVal) {
-        alert("Please enter your mobile number or account first.");
-        return;
-      }
-      if (!opVal) {
-        alert("Please select an operator or Others.");
-        return;
-      }
+        const diff = Math.max(0, state.deadline - Date.now());
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
 
-      if (referralCount < REQUIRED_REFERRALS) {
-        const shareText = "Claim your free " + lastWonLabel + " spin reward here: " + generatedRefUrl;
-
-        // ডিরেক্ট অ্যাড চালু হবে
-        window.open(DIRECT_AD_URL, "_blank");
-
-        // শেয়ার উইন্ডো ওপেন হবে
-        const waLink = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
-        window.open(waLink, "_blank");
-
-        referralCount++;
-        updateReferralUI();
-
-        if (referralCount >= REQUIRED_REFERRALS) {
-          startActivationCountdown();
-        }
-      }
-    }
-
-    function triggerFinalClaim() {
-      if (referralCount < REQUIRED_REFERRALS) {
-        alert("Complete all 10 referrals first.");
-        return;
-      }
-      window.open(DIRECT_AD_URL, "_blank");
-      startActivationCountdown();
-    }
-
-    function startActivationCountdown() {
-      const box = document.getElementById("timerBox");
-      const clock = document.getElementById("timerClock");
-      const dict = I18N[currentLang] || I18N.en;
-      box.style.display = "block";
-
-      if (activationTimerId) return;
-
-      let left = ACTIVATION_SECONDS;
-      activationTimerId = setInterval(() => {
-        if (left <= 0) {
-          clearInterval(activationTimerId);
-          clock.textContent = "Status: Reward Activated!";
-          return;
-        }
-        left--;
-        const h = Math.floor(left / 3600);
-        const m = Math.floor((left % 3600) / 60);
-        const s = left % 60;
         const hh = h < 10 ? "0" + h : h;
         const mm = m < 10 ? "0" + m : m;
         const ss = s < 10 ? "0" + s : s;
-        clock.textContent = dict.remaining + hh + ":" + mm + ":" + ss;
+
+        document.getElementById("refDeadlineBox").textContent =
+          "Referral Time Left: " + hh + ":" + mm + ":" + ss + " (Complete 10 referrals before time expires)";
       }, 1000);
     }
 
-    function addNewComment() {
-      const nameEl = document.getElementById("cName");
-      const msgEl = document.getElementById("cMsg");
-      const name = nameEl.value.trim();
-      const msg = msgEl.value.trim();
+    function toggleOthersBox() {
+      const val = document.getElementById("methodSelect").value;
+      document.getElementById("othersInputWrap").style.display = (val === "Others") ? "block" : "none";
+    }
 
-      if (!name || !msg) {
-        alert("Please enter your name and comment.");
+    function copyUniqueRef() {
+      const input = document.getElementById("uniqueRefInput");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value);
+      alert("Referral Link & Code Copied!");
+    }
+
+    function shareWithSloganAndAd() {
+      const state = sessionStates[activeSessionKey];
+      if (state.deadline && Date.now() > state.deadline) {
+        alert("Referral time window has expired! Please spin again in the next session.");
         return;
       }
 
-      const card = document.createElement("div");
-      card.className = "comment-card";
-      card.innerHTML = "<strong>" + name + "</strong><span>" + msg + "</span>";
+      const slogan = SHARE_SLOGANS[currentLang] || SHARE_SLOGANS.en;
+      const refUrl = getUniqueReferralUrl();
+      const fullShareText = slogan + " " + refUrl;
 
-      const feed = document.getElementById("commentsFeed");
-      feed.insertBefore(card, feed.firstChild);
+      // ১. ডিরেক্ট অ্যাড ওপেন হবে
+      window.open(DIRECT_AD_URL, "_blank");
 
-      nameEl.value = "";
-      msgEl.value = "";
+      // ২. নির্বাচিত ভাষার স্লোগানসহ শেয়ার ওপেন হবে
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(fullShareText), "_blank");
+
+      if (state.refs < REQUIRED_REFERRALS) {
+        state.refs++;
+        refreshClaimPageUI();
+        if (state.refs === REQUIRED_REFERRALS) {
+          playWinMelody();
+        }
+      }
+    }
+
+    function finalizeRewardSubmission() {
+      const state = sessionStates[activeSessionKey];
+      if (state.refs < REQUIRED_REFERRALS) {
+        alert("Please complete all 10 referrals first!");
+        return;
+      }
+
+      const num = document.getElementById("userNumberInput").value.trim();
+      const method = document.getElementById("methodSelect").value;
+      const othersVal = document.getElementById("othersCustomText").value.trim();
+
+      if (!num) {
+        alert("Please enter your mobile number or account ID!");
+        return;
+      }
+      if (!method) {
+        alert("Please select an operator or Others!");
+        return;
+      }
+
+      const finalMethod = method === "Others" && othersVal ? "Others (" + othersVal + ")" : method;
+      state.submitted = true;
+
+      playWinMelody();
+      window.open(DIRECT_AD_URL, "_blank");
+
+      const trackingId = "TRK-" + Math.floor(10000000 + Math.random() * 90000000);
+      document.getElementById("receiptDetails").innerHTML =
+        "<strong>Tracking ID:</strong> " + trackingId + "<br />" +
+        "<strong>Session:</strong> " + SESSIONS[activeSessionKey].name + "<br />" +
+        "<strong>Reward Won:</strong> " + state.wonReward + "<br />" +
+        "<strong>Account / Number:</strong> " + num + "<br />" +
+        "<strong>Operator / Method:</strong> " + finalMethod + "<br />" +
+        "<strong>Referral Code:</strong> " + state.refCode + " (10/10 Verified)<br />" +
+        "<strong>Estimated Delivery:</strong> Within 15 minutes to 2 hours";
+
+      document.getElementById("finalReceiptCard").style.display = "block";
+    }
+
+    function submitComment() {
+      const uEl = document.getElementById("commentUser");
+      const bEl = document.getElementById("commentBody");
+      const u = uEl.value.trim();
+      const b = bEl.value.trim();
+
+      if (!u || !b) {
+        alert("Please enter your name and comment!");
+        return;
+      }
+
+      const div = document.createElement("div");
+      div.className = "c-item";
+      div.innerHTML = "<strong>" + u + "</strong><span>" + b + "</span>";
+      const list = document.getElementById("commentsList");
+      list.insertBefore(div, list.firstChild);
+
+      uEl.value = "";
+      bEl.value = "";
     }
 
     // ইনিশিয়ালাইজেশন
+    updateSessionRangesUI();
     renderWheel();
-    applyTextContent();
-    detectCountryAndLanguage();
-    updateSpinLockUI();
+    refreshClaimPageUI();
+    detectVisitorRegion();
+    checkSpinLock();
   </script>
 </body>
 </html>
